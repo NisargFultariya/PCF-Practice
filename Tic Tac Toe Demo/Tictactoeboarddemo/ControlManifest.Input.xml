@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="TicTacToe" constructor="TicTacToe" version="1.0.0" display-name-key="TicTacToe" description-key="TicTacToe Game Component" control-type="standard">
+    
+    <property name="player1" display-name-key="Player 1" description-key="Player 1 lookup field" of-type="Lookup" usage="bound" required="true" />
+    <property name="player2" display-name-key="Player 2" description-key="Player 2 lookup field" of-type="Lookup" usage="bound" required="true" />
+    <property name="gameState" display-name-key="Game State" description-key="Current game state" of-type="SingleLine.Text" usage="bound" required="false" />
+    
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="TicTacToe.css" order="1" />
+      <resx path="strings/TicTacToe.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

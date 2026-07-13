@@ -1,0 +1,23 @@
+{
+  "name": "tictactoe-pcf",
+  "version": "1.0.0",
+  "description": "TicTacToe Game PCF Component for Dynamics 365 and Power Apps",
+  "main": "index.ts",
+  "scripts": {
+    "build": "pcf build",
+    "start": "pcf start",
+    "lint": "eslint .",
+    "package": "pcf package"
+  },
+  "dependencies": {
+    "powerbi-models": "^2.7.12"
+  },
+  "devDependencies": {
+    "@microsoft/eslint-plugin-power-apps": "latest",
+    "@microsoft/eslint-config-power-apps": "latest",
+    "@microsoft/powerplatform-cli": "latest",
+    "@types/node": "^18.0.0",
+    "typescript": "^4.9.0",
+    "webpack": "^5.0.0"
+  }
+}

@@ -1,0 +1,339 @@
+/* ==================== TICTACTOE COMPONENT STYLES ==================== */
+
+:host {
+    --primary-color: #1e40af;
+    --secondary-color: #dc2626;
+    --success-color: #16a34a;
+    --neutral-light: #f3f4f6;
+    --neutral-dark: #1f2937;
+    --border-radius: 12px;
+    --transition-speed: 0.3s;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.15);
+}
+
+.ttt-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 32px;
+    background: linear-gradient(135deg, #f0f4ff 0%, #fff5f7 100%);
+    border-radius: var(--border-radius);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    box-sizing: border-box;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== TITLE ==================== */
+
+.ttt-title {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+    text-align: center;
+    animation: slideDown 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== STATUS DISPLAY ==================== */
+
+.ttt-status {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--neutral-dark);
+    text-align: center;
+    padding: 16px 24px;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    border-left: 4px solid var(--primary-color);
+    min-width: 320px;
+    transition: all var(--transition-speed) ease;
+    animation: slideDown 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+}
+
+.ttt-status.winner {
+    border-left-color: var(--success-color);
+    background: linear-gradient(to right, #f0fdf4, white);
+    color: var(--success-color);
+    font-weight: 700;
+}
+
+.ttt-status.draw {
+    border-left-color: var(--primary-color);
+    background: linear-gradient(to right, #f0f9ff, white);
+}
+
+/* ==================== PLAYER INFO ==================== */
+
+.ttt-player-info {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+    max-width: 500px;
+    animation: slideDown 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+
+.ttt-player-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 24px;
+    background: white;
+    border-radius: var(--border-radius);
+    border: 2px solid #e5e7eb;
+    transition: all var(--transition-speed) ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.ttt-player-badge.active {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, #f0f9ff, white);
+    box-shadow: var(--shadow-md);
+    transform: scale(1.05);
+}
+
+.ttt-player-badge.active .player-symbol {
+    color: var(--primary-color);
+    font-weight: 900;
+    text-shadow: 0 0 10px rgba(30, 64, 175, 0.2);
+}
+
+.player-symbol {
+    font-size: 28px;
+    font-weight: 800;
+    color: #9ca3af;
+    transition: all var(--transition-speed) ease;
+}
+
+.player-name {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 500;
+    text-align: center;
+    max-width: 120px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==================== GAME BOARD ==================== */
+
+.ttt-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 20px;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    animation: slideDown 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+}
+
+/* ==================== CELLS ==================== */
+
+.ttt-cell {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+}
+
+.ttt-cell::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    transition: left 0.5s ease;
+}
+
+.ttt-cell:hover:not(.winner):not(.player-X):not(.player-O) {
+    background: linear-gradient(135deg, #f0f9ff, #f0fdf4);
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+}
+
+.ttt-cell:active:not(.winner):not(.player-X):not(.player-O) {
+    transform: scale(0.98);
+}
+
+/* Player X cells */
+.ttt-cell.player-X {
+    background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    cursor: not-allowed;
+    box-shadow: inset 0 2px 4px rgba(220, 38, 38, 0.1);
+    animation: cellFill 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Player O cells */
+.ttt-cell.player-O {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    color: var(--success-color);
+    border-color: var(--success-color);
+    cursor: not-allowed;
+    box-shadow: inset 0 2px 4px rgba(22, 163, 74, 0.1);
+    animation: cellFill 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Winner cells */
+.ttt-cell.winner {
+    background: linear-gradient(135deg, #fef08a, #fde047);
+    border-color: #eab308;
+    box-shadow: 0 0 20px rgba(234, 179, 8, 0.4), inset 0 0 10px rgba(234, 179, 8, 0.2);
+    animation: pulse 0.6s ease-in-out infinite;
+    cursor: not-allowed;
+}
+
+@keyframes cellFill {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(234, 179, 8, 0.4), inset 0 0 10px rgba(234, 179, 8, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(234, 179, 8, 0.6), inset 0 0 15px rgba(234, 179, 8, 0.3);
+    }
+}
+
+/* ==================== RESET BUTTON ==================== */
+
+.ttt-reset-btn {
+    padding: 14px 40px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, var(--primary-color), #1e3a8a);
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-speed) ease;
+    letter-spacing: 0.5px;
+    animation: slideDown 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;
+}
+
+.ttt-reset-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    background: linear-gradient(135deg, #1e3a8a, #1e40af);
+}
+
+.ttt-reset-btn:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-md);
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+@media (max-width: 480px) {
+    .ttt-wrapper {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .ttt-title {
+        font-size: 28px;
+        letter-spacing: 2px;
+    }
+
+    .ttt-status {
+        min-width: 280px;
+        font-size: 16px;
+        padding: 12px 16px;
+    }
+
+    .ttt-player-info {
+        gap: 12px;
+    }
+
+    .ttt-player-badge {
+        padding: 12px 16px;
+    }
+
+    .ttt-cell {
+        width: 80px;
+        height: 80px;
+        font-size: 32px;
+    }
+
+    .ttt-reset-btn {
+        padding: 12px 32px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 320px) {
+    .ttt-cell {
+        width: 70px;
+        height: 70px;
+        font-size: 28px;
+        gap: 8px;
+    }
+
+    .ttt-board {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .ttt-title {
+        font-size: 24px;
+    }
+}

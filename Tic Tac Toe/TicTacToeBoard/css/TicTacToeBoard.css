@@ -1,0 +1,71 @@
+.tictactoe-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+    background-color: #f7f9fa;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.tictactoe-status {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.tictactoe-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 10px;
+    background-color: #333;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.tictactoe-cell {
+    width: 80px;
+    height: 80px;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 48px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    color: #333;
+    transition: background-color 0.2s ease;
+}
+
+.tictactoe-cell:hover {
+    background-color: #f0f0f0;
+}
+
+.tictactoe-cell.x {
+    color: #e74c3c;
+}
+
+.tictactoe-cell.o {
+    color: #3498db;
+}
+
+.tictactoe-reset {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.tictactoe-reset:hover {
+    background-color: #27ae60;
+}

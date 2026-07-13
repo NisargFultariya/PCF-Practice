@@ -1,0 +1,20 @@
+# Dependency directories
+**/node_modules/
+
+# Build and output directories
+**/out/
+**/bin/
+**/obj/
+**/generated/
+
+# MSBuild files
+*.binlog
+**/.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# OS metadata
+.DS_Store
+Thumbs.db
